@@ -1,23 +1,24 @@
 from typing import List
-from typing import Optional
-from sqlalchemy import ForeignKey
 from sqlalchemy import String
-from sqlalchemy.orm import DeclarativeBase
-from sqlalchemy.orm import Mapped
-from sqlalchemy.orm import mapped_column
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from .base import Base
 
-class Base(DeclarativeBase):
-    pass
 
 class Movie(Base):
     __tablename__ = "movie"
+
     movieId: Mapped[int] = mapped_column(primary_key=True)
-    title: Mapped[str] = Mapped[Optional[int]]
-    tags: Mapped[List[str]] = Mapped[List[Optional[str]]]
+    title: Mapped[str] = mapped_column(String(255))
+    genres: Mapped[str] = mapped_column(String(255))
+    tags: Mapped[List["Tag"]] = relationship(
+        back_populates="movie", cascade="all, delete-orphan"
+    )
     links: Mapped[List["Link"]] = relationship(
-         back_populates="movie", cascade="all, delete-orphan"
-     )
-    
+        back_populates="movie", cascade="all, delete-orphan"
+    )
+    ratings: Mapped[List["Rating"]] = relationship(
+        back_populates="movie", cascade="all, delete-orphan"
+    )
+
     def __repr__(self) -> str:
-        return f"Movie(id={self.id!r}, movieId={self.movieId!r}, imdbId={self.imdbId!r}, tmdbId={self.tmdbId!r})"
+        return f"Movie(movieId={self.movieId!r}, title={self.title!r}, genres={self.genres!r})"
