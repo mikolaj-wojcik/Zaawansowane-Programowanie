@@ -1,3 +1,5 @@
+import glob
+
 from fastapi import FastAPI
 from analyse_img import AnalyzeImg
 import pika
@@ -28,7 +30,12 @@ async def analyze_img(url: str):
 
 @app.get("/check")
 async def check(id : str):
-    path = str(os.getenv("IMG_PATH")) + id
+    img_dir = os.getenv("IMG_PATH", "files/")
+    matches = glob.glob(os.path.join(img_dir, f"{id}*"))
+
+    if matches:
+        return {"Number of people": matches[0].split('-')[-1].split('.')[0], "found": True}
+    return {"found": False}
     #if os
 
 
