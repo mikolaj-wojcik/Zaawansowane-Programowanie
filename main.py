@@ -54,21 +54,29 @@ def get_links( db: Session = Depends(get_db)):
 @app.get("/movies/{movie_id}")
 def get_movie(movie_id: int, db: Session = Depends(get_db)):
     movie = load_movies_from_db(db, movie_id)
+    if not movie:
+        raise HTTPException(status_code=404, detail="Movie not found")
     return movie[0].__dict__
 
 @app.get("/ratings/{rating_id}")
 def get_rating(rating_id, db: Session = Depends(get_db)):
     rating = load_ratings_from_db(db, rating_id)
+    if not rating:
+        raise HTTPException(status_code=404, detail="Rating not found")
     return rating[0].__dict__
 
 @app.get("/links/{link_id}")
 def get_link(link_id, db: Session = Depends(get_db)):
     link = load_links_from_db(db, link_id)
+    if not link:
+        raise HTTPException(status_code=404, detail="Link not found")
     return link[0].__dict__
 
 @app.get("/tags/{tag_id}")
 def get_tag(tag_id, db: Session = Depends(get_db)):
     tag = load_tags_from_db(db, tag_id)
+    if not tag:
+        raise HTTPException(status_code=404, detail="Tag not found")
     return tag[0].__dict__
 
 @app.post("/movies")
