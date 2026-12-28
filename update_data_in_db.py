@@ -4,8 +4,8 @@ from db_obj import Link, Rating, Movie,Tag
 from db_obj.APIModels import models
 
 
-def update_movie_in_db(engine, id_, movie_data: models.MovieCreate):
-    with Session(engine) as session:
+def update_movie_in_db(db, id_, movie_data: models.MovieCreate):
+    with db as session:
         movie = session.get(Movie, id_)
         if movie is None:
             return None
@@ -19,8 +19,8 @@ def update_movie_in_db(engine, id_, movie_data: models.MovieCreate):
 
         return movie
     pass
-def update_rating_in_db(engine, id_, rating_data: models.RatingCreate):
-    with Session(engine) as session:
+def update_rating_in_db(db, id_, rating_data: models.RatingCreate):
+    with db as session:
         rating = session.get(Rating, id_)
         if rating is None:
             return None
@@ -38,8 +38,8 @@ def update_rating_in_db(engine, id_, rating_data: models.RatingCreate):
         return rating
 
 
-def update_link_in_db(engine, id_, link_data: models.LinkCreate):
-    with Session(engine) as session:
+def update_link_in_db(db, id_, link_data: models.LinkCreate):
+    with db as session:
         link = session.get(Link, id_)
         if link is None:
             return None
@@ -55,8 +55,8 @@ def update_link_in_db(engine, id_, link_data: models.LinkCreate):
         session.refresh(link)
         return link
 
-def update_tag_in_db(engine, id_, tag_data: models.TagCreate):
-    with Session(engine) as session:
+def update_tag_in_db(db, id_, tag_data: models.TagCreate):
+    with db as session:
         tag = session.get(Tag, id_)
         if tag is None:
             return None
